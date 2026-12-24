@@ -1,0 +1,45 @@
+<main>
+<section id="stage" aria-label="Globe">
+  <canvas id="gl"></canvas><canvas id="lb"></canvas>
+  <p id="nogl" hidden>This browser can't draw the globe, but your times still work.</p>
+  <div id="views"><button id="vmap" aria-pressed="true">Map</button><button id="vfly" aria-pressed="false">Fly along</button></div>
+</section>
+<section id="panel">
+  <form id="setup" autocomplete="off" novalidate>
+    <h1>Flight sim</h1>
+    <div><label for="num">Flight number</label><input id="num" placeholder="e.g. BA 117" autocapitalize="characters" spellcheck="false" enterkeyhint="done"></div>
+    <div id="hits" role="group" aria-label="Matching flights"></div>
+    <div class="row">
+      <div class="pick"><label for="from">From</label><input id="from" placeholder="City or code" role="combobox" aria-expanded="false" aria-controls="froml"><ul id="froml" role="listbox" hidden></ul></div>
+      <div class="pick"><label for="to">To</label><input id="to" placeholder="City or code" role="combobox" aria-expanded="false" aria-controls="tol"><ul id="tol" role="listbox" hidden></ul></div>
+    </div>
+    <div><label for="date">Departure date</label><input id="date" type="date"></div>
+    <div class="row">
+      <div><label for="dep">Departs</label><input id="dep" type="time"></div>
+      <div><label for="arr">Arrives (optional)</label><input id="arr" type="time"></div>
+    </div>
+    <p class="note" id="tznote">Use the times on your ticket.</p>
+    <p id="msg" role="alert"></p>
+    <button class="go" id="start">Start flight</button>
+    <button type="button" id="cancel" hidden>Back to flight</button>
+  </form>
+  <div id="fly" hidden>
+    <div class="top"><b id="title"></b><button id="edit">Edit</button><span id="chip">Estimate</span></div>
+    <p class="lab" id="etalab"></p>
+    <p id="eta"></p>
+    <p id="left"></p>
+    <p id="where"></p>
+    <div class="bar"><b id="a"></b><input id="scrub" type="range" min="0" max="1000" aria-label="Look ahead or back along the flight"><b id="b"></b><small id="at"></small><small id="bt"></small></div>
+    <dl>
+      <div><dt>Altitude</dt><dd id="alt"></dd></div><div><dt>Ground speed</dt><dd id="spd"></dd></div>
+      <div><dt>Distance left</dt><dd id="togo"></dd></div><div><dt id="nowlab"></dt><dd id="now"></dd></div>
+    </dl>
+    <div class="acts">
+      <button id="live" class="go" hidden>Back to now</button>
+      <button id="off" class="wide">We just took off</button><button id="gps" aria-pressed="false">Use GPS</button><button id="play">Preview flight</button><button id="units"></button>
+    </div>
+    <p id="gpsmsg" role="status"></p>
+    <p class="note" id="est">Estimated from your departure time and the straightest route. Real planes often curve around, so the map can be a bit off.</p>
+  </div>
+</section>
+</main>
